@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head >
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width , initial-scale=1.0"  >
+        <meta http-equiv="X-UA-Compatible" content="ie-edge"  >
+        <meta http-equiv="Content-Type" content="text/html ; charset=UTF-8" />
+        <link rel="shortcut icon" href="assets/img/apachChach.png">
+        <!-- Bootstrap core CSS -->
+        <link href="assets/css/bootstrap.css" rel="stylesheet">
+    
+    
+        <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+    
+        <link href='http://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Raleway:400,300,700' rel='stylesheet' type='text/css'>
+        
+        
+        <script src="https://unpkg.com/htmx.org@1.9.3"></script>
+        <script src="https://unpkg.com/hyperscript.org@0.9.12"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+
+        <style>
+
+            :root{
+                ---gutter :0.5em;
+            }
+
+            body{
+                padding: var(--gutter)
+            }
+
+            .line {
+
+                border-top: 1px solid black;
+                margin-top: var(--gutter);
+                padding-top: var(--gutter);
+            }
+
+
+            .user {
+                grid-gap: var(--gutter);
+                display: grid;
+                grid: 'id  nom descriptif label categorie prix stocks image buttons' ;
+                grid-template-columns: inherit;
+            }
+
+            
+            .user .id {
+                grid-area: id;
+                
+            }
+            .user .username {
+                grid-area: username ;
+                
+            }
+            .product .image {
+                grid-area: image ;
+                
+            } 
+           
+            
+            .user .buttons {
+                grid-area: buttons ;
+            }
+
+            .image-height{
+                height: 6rem;
+            }
+
+        </style>
+    </head>
+    <body>
+        
+         <div class="container">
+
+        <div  th:fragment="userslistFragment"  
+              class="users-list" 
+              id="userslistFragment">
+            
+            <div class="titleTop" > 
+                        <h2> 
+                            <span 
+                            style="border-bottom: 3px solid darkcyan;
+                                    border-right: 3px solid darkcyan;
+                                    border-radius: 9px;width: 20%;
+                                    padding-left: 20%;
+                                    padding-right: 10%;
+                                    margin-left: 20%;">
+                                    PRODUITS
+                                </span>
+                        </h2>
+             </div>
+
+                <div class="user line" th:each="user : ${users}"    th:id="${'user-' + user.id}">
+                    
+                    <!-- <div class="id">
+                        <span th:text="${user.id}" ></span>
+                    </div> -->
+                    <div class="username" >
+                        <span th:text="${user.username}"></span>
+                    </div>
+
+                    <div class="image" >
+                        <image alt="" th:src="@{${user.imagesPath}}" style ="width:100px;height:100px;"></image>
+                    </div>
+                    
+                    <div class="buttons">
+                        <button th:href="@{'/users/edit/'+${user.id}}"
+                            th:attr="value=${user.id}"
+                            hx-swap="outerHTML"
+                              th:object="${user}"
+                              style="margin:0 auto;"
+                              hx-trigger="click"
+                              hx-target="#edit-user-container"
+
+                              class="btn btn-primary"
+       
+                            >
+                            EDITER
+                        </button>
+                        <button hx-confirm="veuillez confirmer ! "
+                                th:attr="hx-delete=@{/users/{id}(id=${user.id})}" 
+                                hx-swap="outerHTML"
+                                hx-target="closest .user">
+                            DELETE
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>  
+
+    </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "groups": [],
+  "properties": [
+    {
+      "name": "spring.http.multipart.enabled",
+      "type": "java.lang.String",
+      "description": "A description for 'spring.http.multipart.enabled'"
+    }
+  ],
+  "hints": []
+}
