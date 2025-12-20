@@ -3,19 +3,12 @@
     <head >
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width , initial-scale=1.0"  >
-       <link rel="shortcut icon" href="assets/img/apachChach.png">
+        <meta http-equiv="X-UA-Compatible" content="ie-edge"  >
+        <meta http-equiv="Content-Type" content="text/html ; charset=UTF-8" />
+        <link rel="shortcut icon" href="assets/img/apachChach.png">
         <!-- Bootstrap core CSS -->
         <link href="assets/css/bootstrap.css" rel="stylesheet">
-         <!-- Favicons -->
-  <link href="assets/img/apachChach.png" rel="icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  
+    
     
         <link href="assets/css/font-awesome.min.css" rel="stylesheet">
     
@@ -151,41 +144,31 @@
         
         <div class="container mx-auto">
                 
-                <div class="container mx-auto" >
+            <div class="container mx-auto" >
 
-                    <div th:replace="~{navbar :: navbarFragment}" role="navigation">
-                    </div>
+                <div th:replace="~{navbar :: navbarFragment}" role="navigation">
                 </div>
+            </div>
             
+            <div class="container mx-auto  row"> 
+                
         
-                
-                <div class="container mx-auto" >
-                        <div class="col-sm mx-auto">
-                            <div th:replace="~{products-form::productsformFragment}" 
-                                class="products-form"  > 
-                            </div>  
-                        </div>
-
-                
-
-                    <div class="col-sm mx-auto">
-                        <div  id = "edit-product-container"
-                              th:name = "edit-product-container" 
-                              class="edit-product-form"  
-                        > 
-                        </div>  
-                    </div>
-
-
+                <div class="col-sm mx-auto">
+                    <div th:replace="~{products-form::productsformFragment}" 
+                    class="products-form"  
+                    > 
+                    </div>  
                 </div>
-               
-                
-                 <div class="container mx-auto">
+
+                <div class="col-sm mx-auto">
                     <div  th:replace="~{products-list::productslistFragment}" 
                     class="products-list" >
                 
                     </div>        
                 </div>
+
+
+
 
             </div>    
     

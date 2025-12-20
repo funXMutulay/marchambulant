@@ -87,7 +87,7 @@
                             padding-left: 20%;
                             padding-right: 10%;
                             margin-left: 20%;">
-                            AJOUT PRODUITS
+                            AJOUT ProductS
                         </span>
                     </h2>
             </div>
@@ -97,8 +97,7 @@
               hx-post="/products/addNew" 
               name ="product"
               enctype="multipart/form-data"
-              style="margin:0 auto;"
-              hx-swap="outerHTML">
+              style="margin:0 auto;">
                 
                 
               <div class="row ">
@@ -128,7 +127,6 @@
                            name="label" >
                   </div>
                   <div class="form-group col-md-3">
-                    <label for="categorie" class="form-label">CATEGORIE</label>
                     <select   name="categorie" >
                         <option
                             th:each="categorie : ${T(org.nioun.essentials.marchambulant.model.Categorie).values()}"
@@ -159,7 +157,7 @@
                            name="stocks" >
                   </div>
                   <div class="form-group  col-md-3">
-                    <label for="imageProduit" class="form-label">IMAGE</label>
+                    <label for="imageProduit" class="form-label">IMAGE PRODUIT</label>
                     <input type="file" 
                            class="form-control" 
                            placeholder="image produit" 
@@ -174,23 +172,10 @@
                   <div >
                     <img th:src="@{assets/img/apachChach.png}" id="thumbnail" class=" image-height w-auto " alt="preview image" >
                   </div>
-
-                  <div class="form-group col-md-3">
-                    <label for="user" class="form-label">PROPRIO</label>
-                    <select class="form-control"  
-                           id="user" name="user" >
-                                <option value="" th:text="-Select">
-                                </option>
-                                <option th:each="user:${users}" 
-                                 th:value="${user.id}" 
-                                 th:text="${user.username}">
-                                </option>
-                    </select>
-                  </div>
                 
             </div>
 
-           <div class="row">
+           <div class="roz">
                 <div class="buttons col-md-2">
                     <button 
                             type="submit"

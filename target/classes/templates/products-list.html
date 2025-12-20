@@ -42,7 +42,7 @@
             .product {
                 grid-gap: var(--gutter);
                 display: grid;
-                grid: 'id  nom descriptif label categorie prix stocks image user buttons' ;
+                grid: 'id  nom descriptif label categorie prix stocks image buttons' ;
                 grid-template-columns: inherit;
             }
 
@@ -75,10 +75,6 @@
             }
             .product .image {
                 grid-area: image ;
-                
-            } 
-            .product .user {
-                grid-area: user ;
                 
             } 
            
@@ -115,11 +111,11 @@
                         </h2>
              </div>
 
-                <div class="product line" th:object="${product}" th:each="product : ${products}"    th:id="${'product-' + product.id}">
+                <div class="product line" th:each="product : ${products}">
                     
-                    <!-- <div class="id">
-                        <span th:text="${product.id}" ></span>
-                    </div> -->
+                    <div class="id" >
+                        <span th:text="${product.id}"></span>
+                    </div>
                     <div class="nom" >
                         <span th:text="${product.nom}"></span>
                     </div>
@@ -145,21 +141,13 @@
                         <span th:text="${product.stocks}"></span>
                     </div>
                     <div class="image" >
-                        <image alt="" th:src="@{${product.imagesPath}}" style ="width:100px;height:100px;"></image>
-                    </div>
-                    <div class="user" th:object="${user}" th:value="${user}"  >
-                        <span th:text="${user.username}"></span>
+                        <img alt="" th:src="@{${product.imagesPath}}" style ="width:100px;height:100px;"></img>
                     </div>
                     
                     <div class="buttons">
-                        <button th:href="@{/products/edit/+${product.id}}"
-                              hx-swap="innerHTML"
-                              th:object="${product}"
-                              style="margin:0 auto;"
-                              hx-target="#edit-product-container"
-
-                              class="btn btn-primary"
-       
+                        <button th:hx-get="@{/edit-product}"
+                            hx-target="#products-list" 
+                            hx-swap="outerHTML"
                             >
                             EDITER
                         </button>

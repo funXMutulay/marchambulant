@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>org.nioun.essentials </groupId>
-	<artifactId>mog</artifactId>
+	<artifactId>marchambulant</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>mog</name>
+	<name>marchambulant</name>
 	<description>e-commerce for Spring Boot - Paraphie</description>
 	<properties>
 		<java.version>17</java.version>

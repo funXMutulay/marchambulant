@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head >
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width , initial-scale=1.0"  >
+        <meta http-equiv="X-UA-Compatible" content="ie-edge"  >
+        <meta http-equiv="Content-Type" content="text/html ; charset=UTF-8" />
+        <link rel="shortcut icon" href="assets/ico/favicon.png">
+        <!-- Bootstrap core CSS -->
+        <link href="assets/css/bootstrap.css" rel="stylesheet">
+    
+    
+        <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+    
+        <link href='http://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Raleway:400,300,700' rel='stylesheet' type='text/css'>
+    
+        
+        
+        <script src="https://unpkg.com/htmx.org@1.9.3"></script>
+        <script src="https://unpkg.com/hyperscript.org@0.9.12"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+
+        <style>
+
+            :root{
+                ---gutter :0.5em;
+            }
+
+            body{
+                padding: var(--gutter)
+            }
+
+            
+
+
+            .user .firstName input[type=text]{
+                width: calc(10% - var(--gutter));
+            } 
+            .user .lastName input[type=text]{
+                width: calc(10% - var(--gutter));
+            }
+            .user .email input[type=text]{
+                width: calc(10% - var(--gutter));
+            }
+            .user .password input[type=text]{
+                width: calc(10% - var(--gutter));
+            }
+            .user .enabled input[type=radio]{
+                width: calc(10% - var(--gutter));
+            }
+            
+            .user .tokenExpired input[type=radio]{
+                width: calc(10% - var(--gutter));
+            }
+
+            .user .roles input[type=text]{
+                width: calc(10% - var(--gutter));
+            }
+            .user .image input[type=text]{
+                width: calc(10% - var(--gutter));
+            }
+           
+            .image-height{
+                height: 6rem;
+            }
+            
+
+        </style>
+    </head>
+    <body>
+        
+        <div class="container">
+                
+            <div th:fragment="usersformFragment" 
+            class="users-form"  
+            id="usersformFragment" 
+            hx-swap-oob="true">
+        
+        
+           
+                
+            <div class="titre"> 
+                <h2> 
+                    <span 
+                    style="padding-left: 20%;
+                            padding-right: 10%;
+                            margin-left: 20%;">
+                            AJOUT UTILISATEUR
+                        </span>
+                    </h2>
+            </div>
+        
+        <form th:action="@{/users/addNewUser}" 
+              hx-target=".users-list"
+              hx-post="/users/addNewUser" 
+              name ="user"
+              enctype="multipart/form-data"
+              style="margin:0 auto;"
+              hx-swap="outerHTML">
+                
+                
+              <div class="row ">
+                    <div class="form-group col-md-3">
+                        <label for="firstName" class="form-label">FIRST NAME</label>
+                        <input type="text" 
+                            class="form-control" 
+                            placeholder="firstName" 
+                            id="firstName" 
+                            name="firstName">
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label for="lastName" class="form-label">LAST NAME</label>
+                        <input type="text" 
+                            class="form-control" 
+                            placeholder="lastName" 
+                            id="lastName" 
+                            name="lastName">
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label for="email" class="form-label">EMAIL</label>
+                        <input type="text" 
+                            class="form-control" 
+                            placeholder="email" 
+                            id="email" 
+                            name="email">
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label for="password" class="form-label">PASSWORD</label>
+                        <input type="text" 
+                            class="form-control" 
+                            placeholder="password" 
+                            id="password" 
+                            name="password">
+                    </div>
+                    
+                    <div class="form-group col-md-3">
+                        <label for="enabled" class="form-label">ENABLED</label>
+                        <label class="radio-inline"><input type="radio" name="enabled" class="form-control" 
+                            id="enabled" 
+                            checked>True</label>
+                        <label class="radio-inline"><input type="radio" class="form-control" 
+                            id="enabled" 
+                            name="enabled">False</label>
+                        
+                    </div>
+                    
+                    <div class="form-group col-md-3">
+                        <label for="tokenExpired" class="form-label">TOKEN EXPIRED</label>
+                        
+                        <label class="radio-inline"><input type="radio" name="tokenExpired" class="form-control" 
+                            placeholder="tokenExpired" 
+                            id="tokenExpired" 
+                            checked>True</label>
+                        <label class="radio-inline"><input type="radio" class="form-control" 
+                            placeholder="tokenExpired" 
+                            id="tokenExpired" 
+                            name="tokenExpired">False</label>
+                        
+                    </div>
+                    
+                    <div class="form-group  col-md-3">
+                            <label for="imageProduit" class="form-label">IMAGE</label>
+                            <input type="file" 
+                                class="form-control" 
+                                placeholder="image produit" 
+                                id="fileImage" 
+                                name="file" 
+                                accept="image/png,image/jpeg">
+                            <p id="ImageError" class="hidden text-muted">
+                                Taille de fichiers ne peut exceder 1MB. Changer d'image
+                            </p>       
+                  </div>
+              </div>
+
+               
+                  
+                  <div >
+                    <img th:src="@{assets/img/apachChach.png}" id="thumbnail" class=" image-height w-auto " alt="preview image" >
+                  </div>
+            
+           <div class="row">
+                <div class="buttons col-md-2">
+                    <button 
+                            type="submit"
+                            class="btn btn-outline-success">AJOUTER
+                        </button>      
+                </div>  
+           </div>
+              
+           </form>
+         
+  </div>
+  
+      
+
+</div>
+
+
+
+    <script>
+        $(document).ready(function(){
+            $('#fileImage').on('change',function () {
+
+                fileSize= this.files[0].size;
+                // 1MB = 1024 * 1024
+                if(fileSize > 1048576){
+                    $('#ImageError').removeClass('hidden');
+                } else {
+                    $('#ImageError').addClass('hidden');
+                    showThumbnail(this);
+                }
+              })
+        });
+
+        function showThumbnail(fileInput) {
+                    var file = fileInput.files[0];
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#thumbnail').attr('src', e.target.result);
+                  }
+
+                  reader.readAsDataURL(file);
+              }
+    </script>
+
+    </body>
+</html>
