@@ -22,4 +22,16 @@ public interface Queries {
 
     // @SQL("select * from MEDIA m where (m.creation_date, m.id) < (:creationDate, :id) order by m.creation_date desc, id desc fetch first 20 rows only")
     // List<Media> mediaSeek(LocalDateTime creationDate, Long id);
+
+   /* 
+    to be used in a service or controller 
+
+    EntityGraph graph = this.em.getEntityGraph("graph.Order.items");
+    
+    Map hints = new HashMap();
+    hints.put("jakarta.persistence.fetchgraph" , graph);
+    
+    return this.em.find(Order.class ,orderId , hints); || Order order = em.find(Order.class , orderId , hints);
+    
+    */
 }

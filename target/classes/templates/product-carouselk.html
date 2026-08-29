@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head >
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width , initial-scale=1.0"  >
+        <meta http-equiv="X-UA-Compatible" content="ie-edge"  >
+        <meta http-equiv="Content-Type" content="text/html ; charset=UTF-8" />
+        <link rel="shortcut icon" href="assets/ico/favicon.png">
+        <!-- Bootstrap core CSS -->
+        <link href="assets/css/bootstrap.css" rel="stylesheet">
+        <link href="assets/css/pharmog.css" rel="stylesheet">
+    
+        <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+    
+        <link href='http://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Raleway:400,300,700' rel='stylesheet' type='text/css'>
+    
+        
+        
+        <script src="https://unpkg.com/htmx.org@1.9.3"></script>
+        <script src="https://unpkg.com/hyperscript.org@0.9.12"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+
+        <style>
+            :root{
+                ---gutter :0.5em;
+            }
+
+            body{
+                padding: var(--gutter)
+            }
+         /* CSS to show multiple cards per slide */
+        .carousel-inner .carousel-item {
+            display: flex;
+        }
+        .carousel-inner .carousel-item.active {
+            display: flex;
+        }
+        .carousel-inner .carousel-item > .col-md-4 {
+            padding: 0 10px;
+        }
+
+        .carousel-container {
+      width: 500px;
+      margin: 10px auto;
+      position: relative;
+      overflow:hidden;
+      
+      }
+
+    .carousel{
+      position: relative;
+      width: 400px;
+      height: 400px;
+      border-radius: 8px;
+      padding: 5px;
+    }
+
+    .slide{
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .slide.active{
+      opacity: 1;
+    }
+
+    .carousel-nav{
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 90%;
+      background-color: rgba(231, 14, 14, 0.5);
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .nav-dot.active{
+      background-color: rgb(206, 35, 12);
+    }
+
+    .carousel-button{
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(40, 235, 144, 0.3);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgb(55, 14, 151);
+      font-size: 27px;
+      transition: background-color 0.3s ease;
+    }
+
+    .carousel-button:hover{
+      background: rgba(255,255,255,0.5);
+    }
+
+    .prev{
+      left: 10px;
+    }
+
+    .next{
+      right: 10px;
+    }
+    
+            
+        </style>
+        
+    </head>
+    <body>
+        
+        <div class="container">
+                
+            <div th:fragment="productsCarouselFragment" 
+            class="products-carousel"  
+            id="productsCarouselFragment" 
+            hx-swap-oob="true">
+        
+        <div class="col-sm  mx-auto">
+            <div class="carousel-container " x-data="carousel">
+            <div class="carousel">
+                <div class="product" th:each="productrand, iterStat : ${productsRand}" th:classappend="${iterStat.index == 0} ? 'active'">
+                <div class="row w-100">
+                    <!-- Display 3 cards on medium and larger screens -->
+                    <div class="col-md-4 mb-3slide" :class="{'active': currentSlide === ${ (iterStat.index + i) % productsRand.size() }}" th:each="i : ${#numbers.sequence(0, 9)}" 
+                         th:with="index=${ (iterStat.index + i) % productsRand.size() }">
+                        <div class="card h-100">
+                            <img th:src="${productsRand[index].imagesPath}" class="card-img-top" alt="...">
+                            <div class="card-body ">
+                                <h5 class="card-title" th:text="${productsRand[index].nom}">Nom</h5>
+                                <p class="card-text" th:text="${productsRand[index].descriptif}">Descriptif</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+              <button type="button" class="carousel-button prev"> <= </button>
+              <button type="button" class="carousel-button next"> => </button>
+              
+            </div>
+            </div>
+      </div>
+           
+                
+            <div class="titre"> 
+                <h2> 
+                    <span 
+                            style="border-bottom: 3px solid darkcyan;
+                            border-right: 3px solid darkcyan;
+                            border-radius: 9px;width: 20%;
+                            padding-left: 20%;
+                            padding-right: 10%;
+                            margin-left: 20%;">
+                    </span>
+                    <h2 class="mb-4">DYNAMIC PROLDUCTS CAROUSEL</h2>
+                
+            </div>
+       
+    <div id="cardSlider" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            
+            <!-- Dynamically populate carousel items -->
+            <div class="product" th:each="productrand, iterStat : ${productsRand}" th:classappend="${iterStat.index == 0} ? 'active'">
+                <div class="row w-100">
+                    <!-- Display 3 cards on medium and larger screens -->
+                    <div class="col-md-4 mb-3" th:each="i : ${#numbers.sequence(0, 9)}" 
+                         th:with="index=${ (iterStat.index + i) % productsRand.size() }">
+                        <div class="card h-100">
+                            <img th:src="${productsRand[index].imagesPath}" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title" th:text="${productsRand[index].nom}">Nom</h5>
+                                <p class="card-text" th:text="${productsRand[index].descriptif}">Descriptif</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#cardSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#cardSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <script>
+    document.addEventListener('alpine:init', () => {
+      Alpine.data('carousel' , () => ({
+        currentSlide: 0,
+        slides: [0,1,2,3,4,5,6,7,8,9],
+        next(){
+          this.currentSlide = (this.currentSlide+1) % this.slides.length;
+        },
+        prev(){
+          this.currentSlide = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+        },
+        init(){
+          setInterval(() => this.next(),5000);
+        }
+      }));
+    });
+  </script>
+ 
+  <script src="https://unpkg.com/alpinejs" defer></script>
+
+
+    <script src="https://jsdelivr.net"></script>
+</body>
+</html>
+ 

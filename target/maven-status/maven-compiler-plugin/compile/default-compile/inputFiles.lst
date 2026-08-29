@@ -2,6 +2,7 @@ C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentia
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\repository\EmployerRepository.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\controller\EmployerController.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\service\ClientServiceImpl.java
+C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\model\OrderItem.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\service\UserDetailsServiceImpl.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\service\ProductServiceImpl.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\service\OrderService.java
@@ -22,6 +23,7 @@ C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentia
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\controller\HomeController.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\config\OpenApiConfig.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\service\ClientService.java
+C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\controller\UserController.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\model\Product.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\repository\RoleRepository.java
 C:\Users\mmduk\OneDrive\Documents\marchambulant\src\main\java\org\nioun\essentials\marchambulant\model\Order.java

@@ -2,7 +2,6 @@ package org.nioun.essentials.marchambulant.service;
 
 import java.util.List;
 import org.springframework.stereotype.Component;
-import org.springframework.context.annotation.Bean;
 import org.nioun.essentials.marchambulant.model.User;
 
 @Component

@@ -1,0 +1,93 @@
+            :root{
+                ---gutter :0.5em;
+            }
+
+            body{
+                padding: var(--gutter)
+            }
+
+            .line {
+
+                border-top: 1px solid black;
+                margin-top: var(--gutter);
+                padding-top: var(--gutter);
+            }
+
+
+            .product {
+                grid-gap: var(--gutter);
+                display: grid;
+                grid: 'id  nom descriptif label categorie prix stocks image  user buttons' ;
+                grid-template-columns: inherit;
+            }
+
+            
+            .product .id {
+                grid-area: id;
+                
+            }
+            .product .nom {
+                grid-area: nom ;
+                
+            }
+            
+            .product .descriptif {
+                grid-area: descriptif ;
+            }
+             .product .label {
+                grid-area: label ;
+            }
+            .product .categorie {
+                grid-area: categorie ;
+            }   
+            .product .prix{
+                grid-area: prix ;
+                
+            }
+            .product .stocks {
+                grid-area: stocks ;
+                
+            }
+            .product .image {
+                grid-area: image ;
+                
+            } 
+           
+            
+            .product .buttons {
+                grid-area: buttons ;
+            }
+
+            .image-height{
+                height: 6rem;
+            }
+
+			
+
+
+            .product .nom input[type=text]{
+                width: calc(30% - var(--gutter));
+            } 
+            .product .descriptif input[type=text]{
+                width: calc(30% - var(--gutter));
+            }
+            .product .label input[type=text]{
+                width: calc(30% - var(--gutter));
+            }
+            .product .categorie input[type=text]{
+                width: calc(30% - var(--gutter));
+            }
+            .product .prix input[type=text]{
+                width: calc(30% - var(--gutter));
+            }
+            
+            .product .stocks input[type=text]{
+                width: calc(30% - var(--gutter));
+            }
+
+            .product .image input[type=text]{
+                width: calc(30% - var(--gutter));
+            }
+           
+            
+

@@ -56,29 +56,29 @@ public class OrderServiceImpl implements OrderService{
 		orderRepository.save(Order);
 	}
 
-	public Order placeAOrder (Order order){
+	//public Order placeAOrder (Order order){
 
 		// get product (Product) inventory
-		Product product = inventoryHandler.getProduct(order.getIdProduct());
+		//Product product = inventoryHandler.getProduct(order.getIdProduct());
 
 		// validate stock availability
-		validateStock(order , product);
+		//validateStock(order , product);
 
 		// update total price in order(Order) entity
-		order.setPrixTotal( order.getQuantite() * product.getPrix() );
+		//order.setPrixTotal( order.getQuantite() * product.getPrix() );
 
 		// save order
-		Order saveOrder = orderHandler.saveCommand(order);
+		//Order saveOrder = orderHandler.saveCommand(order);
 		
 		// update stock in inventory
-		updateInventory(order,product);
+		//updateInventory(order,product);
 
 		
 
-		return saveOrder;
-	}
+		//return saveOrder;
+	//}
 
-	private void validateStock(Order order , Product product ){
+	/* private void validateStock(Order order , Product product ){
 		if (order.getQuantite() > product.getStocks()){
 			throw new RuntimeException("Insufficient stock availability");
 		}
@@ -88,6 +88,6 @@ public class OrderServiceImpl implements OrderService{
 			int availableStock = product.getStocks() - order.getQuantite() ;
 		product.setStocks(availableStock);
 		inventoryHandler.updateProductDetails(product);
-		}
+		} */
 
 }

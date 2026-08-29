@@ -16,12 +16,16 @@ import lombok.Data;
 
 public enum Categorie{
     
+    HABIT("Habit"),
     PARFUM("Parfum"),
-    BEBE("Bebe"),
+    ELECTROMENAGER("Electromenager"),
     CORPS("Corps"),
-    VISAGE("Visage"),
-    CHEVEUX("Cheveux"),
-    MAKEUP("Makeup");
+    ORDINATEUR("Ordinateur"),
+    ELECTRONIQUE("Electronique"),
+    TELEPHONE("Telephone"),
+    CHAUSSURE("Chaussure"),
+    MOBILIER("Makeup");
+    
 
     public final String label;
 

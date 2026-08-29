@@ -34,7 +34,9 @@
 
             
 
-
+            .user .username input[type=text]{
+                width: calc(10% - var(--gutter));
+            } 
             .user .firstName input[type=text]{
                 width: calc(10% - var(--gutter));
             } 
@@ -100,6 +102,15 @@
               style="margin:0 auto;"
               hx-swap="outerHTML">
                 
+              <div class="row ">
+                    <div class="form-group col-md-3">
+                        <label for="username" class="form-label">USER NAME</label>
+                        <input type="text" 
+                            class="form-control" 
+                            placeholder="username" 
+                            id="username" 
+                            name="username">
+                    </div>
                 
               <div class="row ">
                     <div class="form-group col-md-3">

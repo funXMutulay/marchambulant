@@ -8,7 +8,9 @@
         <link rel="shortcut icon" href="assets/img/apachChach.png">
         <!-- Bootstrap core CSS -->
         <link href="assets/css/bootstrap.css" rel="stylesheet">
-    
+        
+        
+        <link href="assets/css/pharmog.css" rel="stylesheet">
     
         <link href="assets/css/font-awesome.min.css" rel="stylesheet">
     
@@ -20,8 +22,8 @@
         <script src="https://unpkg.com/hyperscript.org@0.9.12"></script>
         <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
-
-        <style>
+    </head>
+    <style>
 
             :root{
                 ---gutter :0.5em;
@@ -38,57 +40,63 @@
                 padding-top: var(--gutter);
             }
 
-
-            .product {
+            .productcss {
                 grid-gap: var(--gutter);
                 display: grid;
-                grid: 'id  nom descriptif label categorie prix stocks image buttons' ;
-                grid-template-columns: inherit;
+                grid: 'nom descriptif label categorie prix stocks image user buttons' ;
+                grid-template-columns: 3vw auto 20vw;
             }
-
-            
-            .product .id {
+            .productcss .id {
                 grid-area: id;
                 
             }
-            .product .nom {
+            .productcss .nom {
                 grid-area: nom ;
                 
             }
             
-            .product .descriptif {
-                grid-area: descriptif ;
+            .productcss .descriptif {
+                grid-area: descriptif ;     
             }
-             .product .label {
-                grid-area: label ;
+
+            
+            .productcss .label {
+                grid-area: label ;     
             }
-            .product .categorie {
-                grid-area: categorie ;
-            }   
-            .product .prix{
+            .productcss .categorie {
+                grid-area: categorie ;     
+            }
+            .productcss .prix{
                 grid-area: prix ;
                 
             }
-            .product .stocks {
+            .productcss .stocks {
                 grid-area: stocks ;
                 
             }
-            .product .image {
+            .productcss .image {
                 grid-area: image ;
                 
-            } 
+            }
+            .productcss .user {
+                grid-area: user ;
+                
+            }
            
             
-            .product .buttons {
+            .productcss .buttons {
                 grid-area: buttons ;
             }
 
             .image-height{
                 height: 6rem;
             }
+            .navbar text{
+                color: rgb(9, 0, 139);
+            }
+            
 
         </style>
-    </head>
     <body>
         
          <div class="container">
@@ -111,7 +119,7 @@
                         </h2>
              </div>
 
-                <div class="product line" th:each="product : ${products}">
+                <div class="productcss line" th:each="product : ${products}">
                     
                     <div class="id" >
                         <span th:text="${product.id}"></span>
@@ -142,6 +150,9 @@
                     </div>
                     <div class="image" >
                         <img alt="" th:src="@{${product.imagesPath}}" style ="width:100px;height:100px;"></img>
+                    </div>
+                     <div class="user" >
+                        <span th:text="${product.user.username}"></span>
                     </div>
                     
                     <div class="buttons">

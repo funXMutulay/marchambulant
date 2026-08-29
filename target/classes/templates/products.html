@@ -3,18 +3,24 @@
     <head >
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width , initial-scale=1.0"  >
-        <meta http-equiv="X-UA-Compatible" content="ie-edge"  >
-        <meta http-equiv="Content-Type" content="text/html ; charset=UTF-8" />
         <link rel="shortcut icon" href="assets/img/apachChach.png">
-        <!-- Bootstrap core CSS -->
-        <link href="assets/css/bootstrap.css" rel="stylesheet">
-    
+        <!-- Favicons -->
+  <link href="assets/img/apachChach.png" rel="icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  
     
         <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+        <link href="assets/css/pharmog.css" rel="stylesheet">
     
         <link href='http://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic' rel='stylesheet' type='text/css'>
         <link href='http://fonts.googleapis.com/css?family=Raleway:400,300,700' rel='stylesheet' type='text/css'>
-        
+        <link href="https://jsdelivr.net" rel="stylesheet">
         
         <script src="https://unpkg.com/htmx.org@1.9.3"></script>
         <script src="https://unpkg.com/hyperscript.org@0.9.12"></script>
@@ -26,119 +32,7 @@
             Products
         </title>
         
-        <style>
-
-            :root{
-                ---gutter :0.5em;
-            }
-
-            body{
-                padding: var(--gutter)
-            }
-
-            .line {
-
-                border-top: 1px solid black;
-                margin-top: var(--gutter);
-                padding-top: var(--gutter);
-            }
-
-
-            .product .nom input[type=text]{
-                width: calc(30% - var(--gutter));
-            } 
-            .product .descriptif input[type=text]{
-                width: calc(30% - var(--gutter));
-            }
-            .product .label input[type=text]{
-                width: calc(30% - var(--gutter));
-            }
-            .product .prix input[type=text]{
-                width: calc(30% - var(--gutter));
-            }
-            
-            .product .stocks input[type=text]{
-                width: calc(30% - var(--gutter));
-            }
-
-            .product .image input[type=file]{
-                width: calc(30% - var(--gutter));
-            }
-           
-
-            .product {
-                grid-gap: var(--gutter);
-                display: grid;
-                grid: 'id  nom descriptif label prix stocks image buttons' ;
-                grid-template-columns: 3vw auto 20vw;
-            }
-
-            
-            .product .id {
-                grid-area: id;
-                
-            }
-            .product .nom {
-                grid-area: nom ;
-                
-            }
-            
-            .product .descriptif {
-                grid-area: descriptif ;     
-            }
-
-            
-            .product .label {
-                grid-area: label ;     
-            }
-
-            .product .prix{
-                grid-area: prix ;
-                
-            }
-            .product .stocks {
-                grid-area: stocks ;
-                
-            }
-            .product .image {
-                grid-area: image ;
-                
-            }
-           
-            
-            .product .buttons {
-                grid-area: buttons ;
-            }
-
-            .image-height{
-                height: 6rem;
-            }
-            .navbar text{
-                color: rgb(9, 0, 139);
-            }
-            div.container {
-  margin: 10px;
-  width: 100%;
-  height: 100%;
-  padding: 2px;
-  /* background-color: black; */
-}
-
-.container {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-}
-
-.child {
-  flex: 1;
-  flex-basis: 20%;
-  background-color: #2c66216e ;
-  margin: 2px;
-}
-            
-
-        </style>
+        
     </head>
     <body>
         
@@ -150,23 +44,17 @@
                 </div>
             </div>
             
-            <div class="container mx-auto  row"> 
+            <div class="container mx-auto "> 
                 
         
-                <div class="col-sm mx-auto">
-                    <div th:replace="~{products-form::productsformFragment}" 
-                    class="products-form"  
-                    > 
-                    </div>  
+                <div class="col-sm mx-auto" th:replace="~{products-form::productsformFragment}" > 
+                      
                 </div>
 
-                <div class="col-sm mx-auto">
-                    <div  th:replace="~{products-list::productslistFragment}" 
-                    class="products-list" >
-                
-                    </div>        
+                <div class="col-sm mx-auto" th:replace="~{products-list::productslistFragment}" >
                 </div>
 
+            
 
 
 
@@ -200,9 +88,27 @@
 
                   reader.readAsDataURL(file);
               }
+        
+            document.addEventListener('alpine:init', () => {
+      Alpine.data('carousel' , () => ({
+        currentSlide: 0,
+        slides: [0,1,2,3,4,5,6,7,8,9],
+        next(){
+          this.currentSlide = (this.currentSlide+1) % this.slides.length;
+        },
+        prev(){
+          this.currentSlide = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+        },
+        init(){
+          setInterval(() => this.next(),5000);
+        }
+      }));
+    });
+
     </script>
     
-
+<script src="https://unpkg.com/alpinejs" defer></script>
+<script src="https://jsdelivr.net"></script>
     
 
     </body>

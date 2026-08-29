@@ -17,8 +17,10 @@ import lombok.Data;
 @Entity
 // @Getter
 // @Setter
-@NoArgsConstructor
+// @NoArgsConstructor
 @AllArgsConstructor
+@NamedEntityGraph(name="Product.withUser" ,
+                    attributeNodes = @NamedAttributeNode("user"))
 public class Product{
     
    @Id
@@ -37,6 +39,13 @@ public class Product{
     
     @Transient
     private String imagesPath;
+
+    @ManyToOne
+    private User user;
+
+    public Product(){
+        
+    }
 
     /**
 	 * @return the id
@@ -105,6 +114,13 @@ public class Product{
         return "product-photos/"+this.id+"/"+this.image ;
     }
 
+    public User getUser(){
+        return  user ;
+    }
+
+    public void setUser(User user){
+        this.user = user ;
+    }
     
 
 }

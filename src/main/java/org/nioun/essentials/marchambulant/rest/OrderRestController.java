@@ -35,15 +35,15 @@ public class OrderRestController {
         this.service = service;
     }
 
-    @PostMapping("/placeOrder")
+   /*  @PostMapping("/placeOrder")
     public Client placeOrder(@RequestBody OrderRequest request){
         return clientRepository.save(request.getClient());
-    }
+    } */
 
-     @PostMapping("/placeAOrder")
+    /*  @PostMapping("/placeAOrder")
     public ResponseEntity<?> placAeOrder(@RequestBody Order item){
         return ResponseEntity.ok(service.placeAOrder(item));
-    }
+    } */
 
     @GetMapping("/findAllOrders")
     public List<Client> findAllOrders(){

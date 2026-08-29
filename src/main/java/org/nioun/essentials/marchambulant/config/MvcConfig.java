@@ -31,8 +31,8 @@ public class MvcConfig implements WebMvcConfigurer {
         Path productPhotosDir = Paths.get(location1);
         String productPhotosPath = productPhotosDir.toFile().getAbsolutePath();
 
-        String location0 = "user-photos";
-        Path userPhotosDir = Paths.get(location0);
+        String location9 = "user-photos";
+        Path userPhotosDir = Paths.get(location9);
         String userPhotosPath = userPhotosDir.toFile().getAbsolutePath();
 
         registry.addResourceHandler("/"+location+"/**")
@@ -41,7 +41,7 @@ public class MvcConfig implements WebMvcConfigurer {
         registry.addResourceHandler("/"+location1+"/**")
                 .addResourceLocations("file:"+productPhotosPath+"/");
         
-        registry.addResourceHandler("/"+location0+"/**")
+        registry.addResourceHandler("/"+location9+"/**")
                 .addResourceLocations("file:"+userPhotosPath+"/");
 
     }
@@ -52,7 +52,7 @@ public class MvcConfig implements WebMvcConfigurer {
                     .allowedOrigins( "http://localahost:8080") // Specify allowed origins
                     .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // Specify allowed HTTP methods
                     .allowedHeaders("*") // Allow all headers
-                    .allowCredentials(true); // Allow sending cookies/authentication headers
+                    .allowCredentials(false); // Allow sending cookies/authentication headers
         }
 
 

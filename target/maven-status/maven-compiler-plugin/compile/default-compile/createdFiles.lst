@@ -2,8 +2,10 @@ org\nioun\essentials\marchambulant\service\ProductServiceImpl.class
 org\nioun\essentials\marchambulant\handler\OrderHandler.class
 org\nioun\essentials\marchambulant\service\EmployerServiceImpl.class
 org\nioun\essentials\marchambulant\controller\ProductController.class
+org\nioun\essentials\marchambulant\model\OrderItem.class
 org\nioun\essentials\marchambulant\model\Categorie.class
 org\nioun\essentials\marchambulant\dto\OrderResponse.class
+org\nioun\essentials\marchambulant\controller\UserController.class
 org\nioun\essentials\marchambulant\model\Client.class
 org\nioun\essentials\marchambulant\config\MvcConfig.class
 org\nioun\essentials\marchambulant\security\config\SecurityConfig.class

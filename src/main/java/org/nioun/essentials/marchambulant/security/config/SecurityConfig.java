@@ -28,15 +28,11 @@ import org.springframework.security.web.SecurityFilterChain;
 //@EnableGlobalMethodSecurity(securedEnabled = true, proxyTargetClass = true)
 public class SecurityConfig {
 
-    private static final String [] AUTH_WHITELIST= {
-        //SWAGGER UI ...
-                 
-    };
+    private final AuthSuccessHandler authSuccessHandler;
 
-         @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
-        return authenticationConfiguration.getAuthenticationManager();
-    }
+public SecurityConfig(AuthSuccessHandler authSuccessHandler) {
+   this.authSuccessHandler = authSuccessHandler;
+}
 
         @Bean
         public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -52,12 +48,27 @@ public class SecurityConfig {
     			"/login/** ","/login","/",
     			
 				"/index","/products","/products-form","/products-list",
-                "/users","/users-form","/users-list","user-products",
+                "/users","/users-form","/users-list","/user-products",
 				
 				"/bebe","/visage","/corps","/footer","/parfum",
 				
 				"/navbar").permitAll() // Example: Allow public access
                 .anyRequest().authenticated())
+                .and()
+                    .formLogin()
+                            .loginPage("/login") // Login page will be accessed through this endpoint. We will create a controller method for this.
+                        //.loginProcessingUrl("/login-processing") // This endpoint will be mapped internally. This URL will be our Login form post action.
+                            .permitAll() // We re permitting all for login page
+                    .usernameParameter("username")
+                    .passwordParameter("password")
+                        .successHandler(authSuccessHandler)
+
+            //                .defaultSuccessUrl("/") // If the login is successful, user will be redirected to this URL.
+                            .failureUrl("/login?error=true") // If the user fails to login, application will redirect the user to this endpoint
+                .and()
+                    .logout()
+                    .logoutUrl("/logout")
+                    .logoutSuccessUrl("/");
                 .cors(Customizer.withDefaults())
                 .httpBasic();                
             return http.build();
@@ -73,6 +84,11 @@ public class SecurityConfig {
                                     .build();
             UserDetails user = User.withUsername("Matar")
                                     .password(encoder.encode("456"))
+                                    .roles("USER")
+                                    .build();
+
+            UserDetails user = User.withUsername("Paco")
+                                    .password(encoder.encode("7"))
                                     .roles("USER")
                                     .build();
 

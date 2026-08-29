@@ -1,6 +1,8 @@
 package org.nioun.essentials.marchambulant.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.EntityGraph.EntityGraphType;
 import org.springframework.stereotype.Repository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.data.jpa.repository.Query;
@@ -22,5 +24,8 @@ List<Product> getByCategorie(@Param("categorie") Categorie categorie);
 
     @Query(value="SELECT * FROM p.product , u.user WHERE product.user_id=user.id", nativeQuery=true)    
     List<Product>  findByUser(User user);
+
+    @Query(value="SELECT * FROM product ORDER BY RAND() LIMIT 10", nativeQuery=true)
+    List<Product> findRandomProducts();
 
 }

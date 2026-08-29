@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head >
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width , initial-scale=1.0"  >
+        <link rel="shortcut icon" href="assets/img/apachChach.png">
+        <!-- Favicons -->
+  <link href="assets/img/apachChach.png" rel="icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  
+    
+        <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+        <link href="assets/css/pharmog.css" rel="stylesheet">
+    
+        <link href='http://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Raleway:400,300,700' rel='stylesheet' type='text/css'>
+        <link href="https://jsdelivr.net" rel="stylesheet">
+        
+        <script src="https://unpkg.com/htmx.org@1.9.3"></script>
+        <script src="https://unpkg.com/hyperscript.org@0.9.12"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+
+        
+         <title>
+            Products
+        </title>
+        
+        
+    </head>
+    <body>
+        
+        <div class="container mx-auto">
+                
+            <div class="container mx-auto" >
+
+                <div th:replace="~{navbar :: navbarFragment}" role="navigation">
+                </div>
+            </div>
+            
+            <div class="container mx-auto "> 
+                
+        
+                <div class="col-sm mx-auto" th:replace="~{product-carousel::productsCarouselFragment}" > 
+                      
+                </div>
+
+            </div>    
+    
+      
+
+        </div>
+
+<script>
+        $(document).ready(function(){
+            $('#fileImage').on('change',function () {
+
+                fileSize= this.files[0].size;
+                // 1MB = 1024 * 1024
+                if(fileSize > 1048576){
+                    $('#ImageError').removeClass('hidden');
+                } else {
+                    $('#ImageError').addClass('hidden');
+                    showThumbnail(this);
+                }
+              })
+        });
+
+        function showThumbnail(fileInput) {
+                    var file = fileInput.files[0];
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#thumbnail').attr('src', e.target.result);
+                  }
+
+                  reader.readAsDataURL(file);
+              }
+        
+            document.addEventListener('alpine:init', () => {
+      Alpine.data('carousel' , () => ({
+        currentSlide: 0,
+        slides: [0,1,2,3,4,5,6,7,8,9],
+        next(){
+          this.currentSlide = (this.currentSlide+1) % this.slides.length;
+        },
+        prev(){
+          this.currentSlide = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+        },
+        init(){
+          setInterval(() => this.next(),5000);
+        }
+      }));
+    });
+
+    </script>
+    
+<script src="https://unpkg.com/alpinejs" defer></script>
+<script src="https://jsdelivr.net"></script>
+    
+
+    </body>
+</html>

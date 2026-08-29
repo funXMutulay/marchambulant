@@ -3,7 +3,7 @@ package org.nioun.essentials.marchambulant.controller;
 
 import java.io.IOException;
 import java.util.List;
-
+import java.util.ArrayList;
 import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,9 +12,6 @@ import org.springframework.ui.Model;
 
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.util.StringUtils;
-
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,18 +24,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-
+import org.nioun.essentials.marchambulant.model.User;
 import org.nioun.essentials.marchambulant.model.Product;
 import org.nioun.essentials.marchambulant.model.Categorie;
 import org.nioun.essentials.marchambulant.repository.ProductRepository;
+import org.nioun.essentials.marchambulant.service.UserService;
 import org.nioun.essentials.marchambulant.service.ProductService;
 import org.nioun.essentials.marchambulant.service.FileUploadService;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 
@@ -56,15 +50,20 @@ public class ProductController {
     @Autowired
     public ProductRepository repository;
 
-    public ProductController(ProductService service , ProductRepository repository){
+    @Autowired
+    public UserService uservice;
+
+    public ProductController(ProductService service , ProductRepository repository ,UserService uservice){
         this.service=service;
         this.repository=repository;
+        this.uservice = uservice;
     }
 
 
     
     @GetMapping(value="/")
     public  String welcome (Model model){
+
     
      model.addAttribute("products", service.findAll()); 
     return "index";
@@ -88,51 +87,60 @@ public class ProductController {
     }
 
     
-    @GetMapping(value="/cheveux")
-    public  String getCheveuxProducts (Model model){
-    List<Product> productsCheveux = repository.findByCategorie("cheveux");
-     model.addAttribute("productsCheveux", productsCheveux); 
-    return "cheveux";
+    @GetMapping(value="/ordinateur")
+    public  String getOrdinateurProducts (Model model){
+    List<Product> productsOrdinateur = repository.findByCategorie("ordinateur");
+     model.addAttribute("productsOrdinateur", productsOrdinateur); 
+    return "ordinateur";
+    }
+
+    @GetMapping(value="/telephone")
+    public  String getTelephoneProducts (Model model){
+    List<Product> productsTelephone = repository.findByCategorie("telephone");
+     model.addAttribute("productsTelephone", productsTelephone); 
+    return "telephone";
     }
 
     
-    @GetMapping(value="/bebe")
-    public  String getBebeProducts (Model model){
-    List<Product> productsBebe = repository.findByCategorie("bebe");
-     model.addAttribute("productsBebe", productsBebe); 
-    return "bebe";
+    @GetMapping(value="/habit")
+    public  String getHabitProducts (Model model){
+    List<Product> productsHabit = repository.findByCategorie("habit");
+     model.addAttribute("productsHabit", productsHabit); 
+    return "habit";
     }
 
-     @GetMapping(value="/makeup")
-    public  String getMakeupProducts (Model model){
-    List<Product> productsMakeup = repository.findByCategorie("makeup");
-     model.addAttribute("productsMakeup", productsMakeup); 
-    return "makeup";
+     @GetMapping(value="/electromenager")
+    public  String getElectromenagerProducts (Model model){
+    List<Product> productsElectromenager = repository.findByCategorie("electromenager");
+     model.addAttribute("productsElectromenager", productsElectromenager); 
+    return "electromenager";
  }
 
-  @GetMapping(value="/visage")
-    public  String getVisageProducts (Model model){
-    List<Product> productsVisage = repository.findByCategorie("visage");
-     model.addAttribute("productsVisage", productsVisage); 
-    return "visage";
+  @GetMapping(value="/electronik")
+    public  String getElectroniqueProducts (Model model){
+    List<Product> productsElectronique = repository.findByCategorie("electronique");
+     model.addAttribute("productsElectronique", productsElectronique); 
+    return "electronik";
  }
 
     @Operation(
       summary = "Retrieve all LOcations by name",
       description = "Get a Product object by specifying its id. The response is Product object with name.",
-      tags = { "tutorials", "get" })
-  @ApiResponses({
-      @ApiResponse(responseCode = "200", content = { @Content(schema = @Schema(implementation = Product.class), mediaType = "application/json") }),
-      @ApiResponse(responseCode = "404", content = { @Content(schema = @Schema()) }),
-      @ApiResponse(responseCode = "500", content = { @Content(schema = @Schema()) }) })
+      tags = { "tutorials", "get" }
+    )
     @GetMapping(value="/products")
-    // The line `return "Products";` in the `addNewProduct` method of the `ProductController` class is
-    // returning a String value "Products". In this context, it is likely used to specify the name of
-    // the view template that should be rendered after the processing of adding a new Product is
-    // completed.
     public String getAllProducts(Model model) {
-        model.addAttribute("products", service.findAll());
+        List<Product>  productsRand = this.repository.findRandomProducts();
+        model.addAttribute("productsRand", productsRand);     
+           model.addAttribute("products", service.findAll());
         return "products";
+    }
+    @GetMapping(value="/products1")
+    public String getAllProductsAdmin(Model model) {
+        List<Product>  productsRand = this.repository.findRandomProducts();
+        model.addAttribute("productsRand", productsRand);     
+           model.addAttribute("products", service.findAll());
+        return "products-admin";
     }
 
     @ModelAttribute("products")
@@ -140,10 +148,22 @@ public class ProductController {
         return this.repository.findAll();
     }
 
+    @ModelAttribute("productsRand")
+    public List<Product> populateProductsRandom(){
+        List<Product>  productsRand = this.repository.findRandomProducts();
+        return productsRand ;
+    }
+    @ModelAttribute("users")
+    public List <User> populateUsers(){
+        List<User> users = new ArrayList<>();
+        users = this.uservice.getAllUsers();
+        return  users;
+    }
 
-     @ModelAttribute("productsVisage")
-    public List <Product> populateProductsVisage(){
-        return this.repository.findByCategorie("visage");
+
+     @ModelAttribute("productsElectronique")
+    public List <Product> populateProductsElectronique(){
+        return this.repository.findByCategorie("electronique");
     }
 
      @ModelAttribute("productsParfum")
@@ -151,9 +171,9 @@ public class ProductController {
         return this.repository.findByCategorie("parfum");
     }
 
-     @ModelAttribute("productsBebe")
-    public List <Product> populateProductsBebe(){
-        return this.repository.findByCategorie("bebe");
+     @ModelAttribute("productsHabit")
+    public List <Product> populateProductsHabit(){
+        return this.repository.findByCategorie("habit");
     }
 
      @ModelAttribute("productsCorps")
@@ -161,34 +181,25 @@ public class ProductController {
         return this.repository.findByCategorie("corps");
     }
 
-     @ModelAttribute("productsCheveux")
-    public List <Product> populateProductsCheveux(){
-        return this.repository.findByCategorie("cheveux");
+     @ModelAttribute("productsOrdinateur")
+    public List <Product> populateProductsOrdinateur(){
+        return this.repository.findByCategorie("ordinateur");
     }
 
-     @ModelAttribute("productsMakeup")
-    public List <Product> populateProductsMakeup(){
-        return this.repository.findByCategorie("makeup");
+     @ModelAttribute("productsTelephone")
+    public List <Product> populateProductsTelephone(){
+        return this.repository.findByCategorie("telephone");
     }
 
-
-
-
-
-
-    //     @GetMapping(value="/Products")
-//    String getProducts(Model model ){
-    
-//     model.addAttribute("Products", this.repository.findAll());
-//     return "Products";
-//    }
-
-   //Add Product
+     @ModelAttribute("productsElectromenager")
+    public List <Product> populateProductsElectromenager(){
+        return this.repository.findByCategorie("electromenager");
+    }
 
    
 	 //Add Product
 	@PostMapping(value="/products/addNew")
-	public String addNewProduct(@ModelAttribute ("product") Product product , 
+	public String addNewProduct (@ModelAttribute ("product") Product product , 
                                       BindingResult bindingResult ,
                                       RedirectAttributes redirectAttributes,
                                       @RequestParam("file") MultipartFile file ,
